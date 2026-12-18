@@ -1,0 +1,22 @@
+
+clause,category
+"We may share your personal information with third parties.",Privacy Risk
+"We collect and store your personal data.",Privacy Risk
+"Your location and online activities may be tracked.",Privacy Risk
+"We may disclose your information to advertising partners.",Privacy Risk
+"Your subscription will automatically renew every month.",Payment Risk
+"Additional charges may apply to your account.",Payment Risk
+"You must pay recurring fees for continued services.",Payment Risk
+"Your payment method will be charged automatically.",Payment Risk
+"All payments are non-refundable.",Cancellation Risk
+"You cannot cancel your subscription after payment.",Cancellation Risk
+"No refund will be provided after purchase.",Cancellation Risk
+"Cancellation requests may be rejected.",Cancellation Risk
+"We are not responsible for indirect or accidental damages.",Liability Risk
+"Our company limits its liability for service interruptions.",Liability Risk
+"We are not liable for losses caused by third-party services.",Liability Risk
+"Users accept responsibility for damages resulting from misuse.",Liability Risk
+"We reserve the right to terminate your account at any time.",Account Termination Risk
+"Your account may be suspended without prior notice.",Account Termination Risk
+"We may permanently delete accounts that violate our policies.",Account Termination Risk
+"Access to your account may be restricted at our discretion.",Account Termination Risk

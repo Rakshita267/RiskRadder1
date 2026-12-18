@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Risk Analysis Report | RiskRadder</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #081426;
+            color: #eaf2ff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #101f36;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #263c59;
+        }
+
+        .logo {
+            color: #38d9ff;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: #d8e5f5;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h1 {
+            font-size: 30px;
+        }
+
+        .page-title p {
+            color: #9fb3cc;
+            margin-top: 5px;
+        }
+
+        .card {
+            background: #11243d;
+            border: 1px solid #263d5b;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 25px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .summary-card {
+            background: #172d49;
+            border: 1px solid #304866;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .summary-card h3 {
+            color: #9fb3cc;
+            font-size: 15px;
+        }
+
+        .summary-card h2 {
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .high-text { color: #ff6666; }
+        .medium-text { color: #ffbd59; }
+        .low-text { color: #45d6a1; }
+
+        .score-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .score-circle {
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #35d9ff {{ score|default(0)|float|int }}%,
+                #263c59 0
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .score-inner {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            background: #11243d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-inner h2 {
+            font-size: 35px;
+        }
+
+        .score-inner span {
+            color: #9fb3cc;
+        }
+
+        .risk-label {
+            display: inline-block;
+            padding: 7px 17px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .risk-high {
+            background: #51252c;
+            color: #ff7777;
+        }
+
+        .risk-medium {
+            background: #49391e;
+            color: #ffc66d;
+        }
+
+        .risk-low {
+            background: #164535;
+            color: #63e5b2;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 18px;
+            color: #38d9ff;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .category-item {
+            background: #172d49;
+            padding: 15px;
+            border-radius: 9px;
+            border: 1px solid #304866;
+        }
+
+        .category-item strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .category-item span {
+            color: #a8bbd2;
+            font-size: 14px;
+        }
+
+        .risk-card {
+            background: #172d49;
+            padding: 20px;
+            border-radius: 11px;
+            border: 1px solid #304866;
+            margin-bottom: 15px;
+        }
+
+        .risk-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .risk-card p {
+            color: #c2d1e4;
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .keyword {
+            color: #38d9ff;
+            font-weight: bold;
+        }
+
+        .recommendation {
+            color: #7fe3bb !important;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            background: #0b1b30;
+            border: 1px solid #38516e;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        button, .button {
+            background: #18bde8;
+            color: #061629;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .button:hover {
+            background: #65e1ff;
+        }
+
+        .secondary {
+            background: #263c59;
+            color: white;
+        }
+
+        .document-text {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            max-height: 450px;
+            overflow-y: auto;
+            background: #0b1b30;
+            border-radius: 8px;
+            padding: 18px;
+            color: #bdcce0;
+        }
+
+        .empty {
+            color: #9fb3cc;
+            padding: 15px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8297b1;
+            border-top: 1px solid #263c59;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .score-section {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .page-title h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">RiskRadder</div>
+    <a href="/">Home</a>
+</header>
+
+<div class="container">
+
+    <div class="page-title">
+        <h1>Document Risk Analysis Report</h1>
+        <p>Understand the risks hidden in Terms and Conditions and Privacy Policies.</p>
+    </div>
+
+    <!-- OVERALL RISK SCORE -->
+
+    <div class="card">
+
+        <div class="score-section">
+
+            <div class="score-circle">
+                <div class="score-inner">
+                    <h2>{{ score|default(0) }}</h2>
+                    <span>Out of 100</span>
+                </div>
+            </div>
+
+            <div>
+                <h2>Overall Risk Assessment</h2>
+
+                {% set risk_level = level|default('Low') %}
+
+                <span class="risk-label
+                    {% if risk_level == 'High' %}risk-high
+                    {% elif risk_level == 'Medium' %}risk-medium
+                    {% else %}risk-low{% endif %}">
+
+                    {{ risk_level }} Risk
+
+                </span>
+
+                <p style="margin-top:15px;color:#b6c8dd;">
+
+                    {% if risk_level == 'High' %}
+                        Significant risk indicators were detected.
+                        Review the flagged clauses.
+
+                    {% elif risk_level == 'Medium' %}
+                        Some potentially concerning clauses were detected.
+                        Review the recommendations.
+
+                    {% else %}
+                        Few matching risk indicators were detected.
+                        This does not guarantee that the document is risk-free.
+                    {% endif %}
+
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- RISK STATISTICS -->
+
+    {% set high_count = statistics.get('High', 0) %}
+    {% set medium_count = statistics.get('Medium', 0) %}
+    {% set low_count = statistics.get('Low', 0) %}
+
+    <div class="summary">
+
+        <div class="summary-card">
+            <h3>Total Detected Clauses</h3>
+            <h2>{{ risks|length }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>High Risk</h3>
+            <h2 class="high-text">{{ high_count }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Medium Risk</h3>
+            <h2 class="medium-text">{{ medium_count }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Low Risk</h3>
+            <h2 class="low-text">{{ low_count }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- CATEGORY BREAKDOWN -->
+
+    <div class="card">
+
+        <h2 class="section-title">Risk Category Breakdown</h2>
+
+        {% set categories = [
+            "Privacy Risk",
+            "Payment Risk",
+            "Cancellation Risk",
+            "Liability Risk",
+            "Account Termination Risk",
+            "Data Security Risk",
+            "Data Sharing Risk",
+            "Location Tracking Risk",
+            "Data Retention Risk",
+            "Policy Change Risk",
+            "Advertising Risk",
+            "Arbitration Risk"
+        ] %}
+
+        <div class="category-grid">
+
+            {% for category in categories %}
+
+                {% set category_risks =
+                    risks|selectattr('category', 'equalto', category)|list
+                %}
+
+                <div class="category-item">
+
+                    <strong>{{ category }}</strong>
+
+                    <span>
+                        {{ category_risks|length }} clause(s) detected
+                    </span>
+
+                    {% if category_risks %}
+
+                        {% set category_high =
+                            category_risks|selectattr('level', 'equalto', 'High')|list|length
+                        %}
+
+                        {% set category_medium =
+                            category_risks|selectattr('level', 'equalto', 'Medium')|list|length
+                        %}
+
+                        {% set category_low =
+                            category_risks|selectattr('level', 'equalto', 'Low')|list|length
+                        %}
+
+                        <p class="high-text">High: {{ category_high }}</p>
+                        <p class="medium-text">Medium: {{ category_medium }}</p>
+                        <p class="low-text">Low: {{ category_low }}</p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- DETECTED RISK CLAUSES -->
+
+    <div class="card">
+
+        <h2 class="section-title">Detected Risk Clauses</h2>
+
+        <div class="controls">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search category or keyword..."
+                oninput="filterRisks()"
+            >
+
+            <select id="riskFilter" onchange="filterRisks()">
+
+                <option value="All">All Risk Levels</option>
+                <option value="High">High Risk</option>
+                <option value="Medium">Medium Risk</option>
+                <option value="Low">Low Risk</option>
+
+            </select>
+
+        </div>
+
+        {% if risks %}
+
+            <div id="riskList">
+
+                {% for risk in risks %}
+
+                    <div class="risk-card"
+                         data-level="{{ risk.level }}"
+                         data-search="{{ (risk.category ~ ' ' ~ risk.keyword ~ ' ' ~ risk.clause)|lower }}">
+
+                        <h3>{{ loop.index }}. {{ risk.category }}</h3>
+
+                        <span class="risk-label
+                            {% if risk.level == 'High' %}risk-high
+                            {% elif risk.level == 'Medium' %}risk-medium
+                            {% else %}risk-low{% endif %}">
+
+                            {{ risk.level }} Risk
+
+                        </span>
+
+                        <p>
+                            <strong>Matched Category:</strong>
+                            <span class="keyword">{{ risk.keyword }}</span>
+                        </p>
+
+                        <p>
+                            <strong>Detected Clause:</strong>
+                            {{ risk.clause }}
+                        </p>
+
+                        <p class="recommendation">
+                            <strong>Recommendation:</strong>
+                            {{ risk.recommendation|default(risk.description, true) }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <p id="noResults" class="empty" style="display:none;">
+                No matching risk clauses found.
+            </p>
+
+        {% else %}
+
+            <p class="empty">
+                No matching risk clauses were detected.
+                This does not mean that the document is completely risk-free.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ORIGINAL DOCUMENT -->
+
+    {% if document_text %}
+
+        <div class="card">
+
+            <h2 class="section-title">Analyzed Document</h2>
+
+            <div class="document-text">{{ document_text }}</div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- REPORT ACTIONS -->
+
+    <div class="card">
+
+        <h2 class="section-title">Report Actions</h2>
+
+        {% if report_filename %}
+
+            <a class="button"
+               href="{{ url_for('download_report', filename=report_filename) }}">
+                Download PDF Report
+            </a>
+
+        {% else %}
+
+            <p class="empty">PDF report is not available.</p>
+
+        {% endif %}
+
+        <button class="secondary" onclick="copyReport()">
+            Copy Summary
+        </button>
+
+        <a class="button secondary" href="/">
+            Analyze Another Document
+        </a>
+
+    </div>
+
+    <p style="color:#9fb3cc;font-size:13px;text-align:center;">
+        Disclaimer: RiskRadder provides automated educational analysis.
+        It does not provide professional legal advice.
+    </p>
+
+</div>
+
+<footer>
+    RiskRadder | AI Powered Document Risk Analysis
+</footer>
+
+
+<script>
+
+function filterRisks() {
+
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const selectedLevel = document
+        .getElementById("riskFilter")
+        .value;
+
+    const cards = document.querySelectorAll(".risk-card");
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const text = card.dataset.search || "";
+        const level = card.dataset.level || "";
+
+        const matchesSearch = text.includes(search);
+
+        const matchesLevel =
+            selectedLevel === "All" ||
+            selectedLevel === level;
+
+        if (matchesSearch && matchesLevel) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    const noResults = document.getElementById("noResults");
+
+    if (noResults) {
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+}
+
+
+function copyReport() {
+
+    const score = {{ score|default(0)|tojson }};
+    const level = {{ level|default('Low')|tojson }};
+
+    const high = {{ high_count|tojson }};
+    const medium = {{ medium_count|tojson }};
+    const low = {{ low_count|tojson }};
+
+    const total = {{ risks|length|tojson }};
+
+    const report =
+        "RiskRadder Analysis Report\n\n" +
+        "Overall Score: " + score + "/100\n" +
+        "Overall Risk: " + level + "\n" +
+        "Total Detected Clauses: " + total + "\n\n" +
+        "High Risk: " + high + "\n" +
+        "Medium Risk: " + medium + "\n" +
+        "Low Risk: " + low;
+
+    navigator.clipboard.writeText(report)
+        .then(() => alert("Report summary copied!"))
+        .catch(() => alert("Unable to copy summary."));
+
+}
+
+</script>
+
+</body>
+</html>

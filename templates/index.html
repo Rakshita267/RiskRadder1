@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiskRadder - AI Terms and Conditions Risk Analyzer</title>
+
+<style>
+:root {
+    --bg: #080d19;
+    --panel: #111a2c;
+    --panel2: #172239;
+    --text: #f5f7ff;
+    --muted: #9ba9c2;
+    --blue: #648cff;
+    --cyan: #36d8d0;
+    --border: rgba(255,255,255,.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,25,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-button {
+    background: var(--blue);
+    padding: 11px 20px;
+    border-radius: 9px;
+    color: white !important;
+}
+
+/* HERO */
+
+.hero {
+    padding: 100px 0 85px;
+    background:
+    radial-gradient(circle at 80% 30%, #243c7055, transparent 35%),
+    radial-gradient(circle at 10% 60%, #145d6250, transparent 35%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--cyan);
+    border: 1px solid #36d8d055;
+    background: #36d8d010;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.12;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: linear-gradient(120deg, #537cff, #31bfc9);
+    padding: 14px 25px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.secondary-btn {
+    display: inline-block;
+    border: 1px solid var(--border);
+    padding: 13px 24px;
+    border-radius: 10px;
+    margin-left: 10px;
+}
+
+/* RISK GUIDE */
+
+.risk-guide {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px #0005;
+}
+
+.risk-guide h3 {
+    margin-bottom: 8px;
+}
+
+.risk-guide > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.risk-levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.risk-level {
+    text-align: center;
+    background: var(--panel2);
+    padding: 20px 10px;
+    border-radius: 13px;
+}
+
+.risk-level strong {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.risk-level span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.high strong { color: #ff647c; }
+.medium strong { color: #ffc45c; }
+.low strong { color: #42d6a4; }
+
+.guide-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* PROJECT CAPABILITIES */
+
+.capabilities {
+    padding: 55px 0;
+    background: #0c1424;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.capability-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.capability-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 25px 15px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.capability-number {
+    font-size: 35px;
+    font-weight: bold;
+    color: var(--cyan);
+}
+
+.capability-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    scroll-margin-top: 85px;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* ANALYZER */
+
+.analyzer-section {
+    background: #0b1221;
+}
+
+.analyzer-card {
+    max-width: 850px;
+    margin: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 35px;
+    border-radius: 18px;
+}
+
+.analyzer-card h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.analyzer-card > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: #263e70;
+    color: white;
+    border-color: var(--blue);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+textarea {
+    width: 100%;
+    min-height: 220px;
+    resize: vertical;
+    background: #0a1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 17px;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--cyan);
+}
+
+.upload-box {
+    border: 2px dashed #52627f;
+    border-radius: 12px;
+    padding: 35px 20px;
+    text-align: center;
+    background: #0a1120;
+}
+
+.upload-box p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.upload-box input {
+    max-width: 100%;
+    color: var(--muted);
+}
+
+.upload-help {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.analyze-submit {
+    margin-top: 22px;
+    width: 100%;
+    font-size: 16px;
+}
+
+.disclaimer {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 18px;
+}
+
+/* HOW IT WORKS */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.step {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 25px 15px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.step-number {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #263e70;
+    color: var(--cyan);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.step h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* RISK CATEGORIES */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.categories details {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 18px 20px;
+    border-radius: 12px;
+}
+
+.categories summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.categories details p {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.category-level {
+    float: right;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 20px;
+}
+
+.category-high {
+    color: #ff8293;
+    background: #ff647c20;
+}
+
+.category-medium {
+    color: #ffd27c;
+    background: #ffc45c20;
+}
+
+.category-low {
+    color: #58e2b4;
+    background: #42d6a420;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.about-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.about-card h3 {
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: var(--muted);
+}
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.tech-list span {
+    background: #263e70;
+    color: #dce6ff;
+    border: 1px solid #ffffff15;
+    padding: 8px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 0;
+    background: #060a13;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+footer .logo {
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .hero-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .capability-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}
+
+@media(max-width: 600px) {
+    .nav-content {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .risk-levels,
+    .categories,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .capability-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analyzer-card {
+        padding: 20px;
+    }
+
+    .secondary-btn {
+        margin: 12px 0 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="container nav-content">
+        <a href="#home" class="logo">Risk<span>Radder</span></a>
+
+        <div class="nav-links">
+            <a href="#how">How it works</a>
+            <a href="#categories">Risk categories</a>
+            <a href="#about">About</a>
+            <a href="#analyzer" class="nav-button">Analyze Now</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div>
+            <div class="tag">AI POWERED DOCUMENT ANALYSIS</div>
+
+            <h1>
+                Know what you're agreeing to
+                <span>before you click accept.</span>
+            </h1>
+
+            <p>
+                RiskRadder uses AI-based analysis to examine Terms and Conditions
+                and Privacy Policies, identify potentially risky clauses, and
+                explain them in simple language.
+            </p>
+
+            <a href="#analyzer" class="primary-btn">Analyze a Document</a>
+            <a href="#how" class="secondary-btn">How it Works</a>
+        </div>
+
+        <div class="risk-guide">
+            <h3>Risk category severity guide</h3>
+            <p>Understand the three risk severity levels.</p>
+
+            <div class="risk-levels">
+                <div class="risk-level high">
+                    <strong>04</strong>
+                    <span>High Risk</span>
+                </div>
+
+                <div class="risk-level medium">
+                    <strong>05</strong>
+                    <span>Medium Risk</span>
+                </div>
+
+                <div class="risk-level low">
+                    <strong>01</strong>
+                    <span>Low Risk</span>
+                </div>
+            </div>
+
+            <div class="guide-note">
+                These figures represent the indicative distribution of the
+                project's risk categories. Actual results depend on the
+                document being analyzed.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECT CAPABILITIES -->
+
+<section class="capabilities">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Project Capabilities</h2>
+            <p>Key features of the RiskRadder analysis system.</p>
+        </div>
+
+        <div class="capability-grid">
+
+            <div class="capability-card">
+                <div class="capability-number">10</div>
+                <p>Risk Categories</p>
+            </div>
+
+            <div class="capability-card">
+                <div class="capability-number">3</div>
+                <p>Severity Levels</p>
+            </div>
+
+            <div class="capability-card">
+                <div class="capability-number">5</div>
+                <p>Input Types</p>
+            </div>
+
+            <div class="capability-card">
+                <div class="capability-number">5</div>
+                <p>Analysis Steps</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ANALYZER SECTION -->
+
+<section class="section analyzer-section" id="analyzer">
+    <div class="container">
+
+        <h2 class="section-title">Analyze Your Document</h2>
+        <p class="section-subtitle">
+            Upload or paste a Terms and Conditions or Privacy Policy document.
+        </p>
+
+        <div class="analyzer-card">
+
+            <h3>Document Risk Analyzer</h3>
+            <p>
+                Choose an input method and submit your document for analysis.
+            </p>
+
+            <div class="tabs">
+                <button type="button" class="tab-btn active"
+                    onclick="openTab('pasteTab', this)">
+                    Paste Text
+                </button>
+
+                <button type="button" class="tab-btn"
+                    onclick="openTab('uploadTab', this)">
+                    Upload Document
+                </button>
+
+                <button type="button" class="tab-btn"
+                    onclick="openTab('photoTab', this)">
+                    Upload Photo
+                </button>
+            </div>
+
+            <form action="{{ url_for('analyze') }}" method="POST"
+                enctype="multipart/form-data" id="analyzeForm">
+
+                <!-- PASTE TEXT -->
+
+                <div class="tab-content active" id="pasteTab">
+                    <textarea
+                        name="pasted_text"
+                        id="pastedText"
+                        placeholder="Paste your Terms and Conditions or Privacy Policy text here..."></textarea>
+                </div>
+
+                <!-- DOCUMENT UPLOAD -->
+
+                <div class="tab-content" id="uploadTab">
+                    <div class="upload-box">
+                        <p>Choose your document file</p>
+
+                        <input
+                            type="file"
+                            name="file"
+                            id="documentFile"
+                            accept=".pdf,.docx,.txt">
+
+                        <div class="upload-help">
+                            Supported formats: PDF, DOCX and TXT
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHOTO UPLOAD -->
+
+                <div class="tab-content" id="photoTab">
+                    <div class="upload-box">
+                        <p>Upload a clear image of your document</p>
+
+                        <input
+                            type="file"
+                            id="photoFile"
+                            accept=".png,.jpg,.jpeg,image/png,image/jpeg">
+
+                        <div class="upload-help">
+                            Supported formats: JPG, JPEG and PNG
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn analyze-submit">
+                    Analyze Document
+                </button>
+
+            </form>
+
+            <div class="disclaimer">
+                Not legal advice. Avoid uploading sensitive personal documents.
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="section" id="how">
+    <div class="container">
+
+        <h2 class="section-title">How RiskRadder Works</h2>
+        <p class="section-subtitle">
+            A simple process to understand document risks.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Input</h3>
+                <p>Paste text or upload a document or photo.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Reading</h3>
+                <p>The system extracts text from the submitted document.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Detection</h3>
+                <p>Potentially risky clauses are identified.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <h3>Scoring</h3>
+                <p>Detected risks are classified by severity.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">05</div>
+                <h3>Report</h3>
+                <p>A simple risk summary and report are generated.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- RISK CATEGORIES -->
+
+<section class="section" id="categories">
+    <div class="container">
+
+        <h2 class="section-title">Risk Categories</h2>
+        <p class="section-subtitle">
+            RiskRadder examines ten categories of potentially risky clauses.
+        </p>
+
+        <div class="categories">
+
+            <details>
+                <summary>
+                    Arbitration Clause
+                    <span class="category-level category-high">High</span>
+                </summary>
+                <p>
+                    Explains whether disputes must be resolved through
+                    arbitration instead of a regular court process.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Data Sharing
+                    <span class="category-level category-high">High</span>
+                </summary>
+                <p>
+                    Identifies clauses that allow personal information
+                    to be shared with third parties.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Liability Limitation
+                    <span class="category-level category-high">High</span>
+                </summary>
+                <p>
+                    Identifies clauses that limit the company's responsibility
+                    for certain losses or damages.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Location Tracking
+                    <span class="category-level category-high">High</span>
+                </summary>
+                <p>
+                    Highlights clauses involving the collection or use
+                    of a user's location information.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Account Termination
+                    <span class="category-level category-medium">Medium</span>
+                </summary>
+                <p>
+                    Identifies terms that describe when and how an account
+                    may be suspended or terminated.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Auto Renewal
+                    <span class="category-level category-medium">Medium</span>
+                </summary>
+                <p>
+                    Highlights subscriptions or services that renew
+                    automatically unless cancelled.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Data Retention
+                    <span class="category-level category-medium">Medium</span>
+                </summary>
+                <p>
+                    Explains how long personal data may be stored
+                    by a service provider.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    No Refund Policy
+                    <span class="category-level category-medium">Medium</span>
+                </summary>
+                <p>
+                    Identifies clauses that restrict or exclude refunds
+                    for payments or purchases.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Policy Change Without Notice
+                    <span class="category-level category-medium">Medium</span>
+                </summary>
+                <p>
+                    Highlights terms that allow policies to be changed
+                    without directly notifying users.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    Marketing Consent
+                    <span class="category-level category-low">Low</span>
+                </summary>
+                <p>
+                    Identifies clauses related to promotional messages
+                    and marketing communications.
+                </p>
+            </details>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="section" id="about">
+    <div class="container">
+
+        <h2 class="section-title">About RiskRadder</h2>
+        <p class="section-subtitle">
+            Making digital agreements easier to understand.
+        </p>
+
+        <div class="about-grid">
+
+            <div class="about-card">
+                <h3>Our Project</h3>
+
+                <p>
+                    RiskRadder is an AI-based Terms and Conditions Risk
+                    Analyzer designed to help users understand lengthy
+                    digital agreements. It analyzes Terms and Conditions
+                    and Privacy Policies, detects potentially risky clauses,
+                    classifies them into severity levels, and explains
+                    the findings in simple language.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Technologies Used</h3>
+
+                <p>
+                    The project uses Python-based document processing
+                    and web technologies to provide document analysis.
+                </p>
+
+                <div class="tech-list">
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>Scikit-learn</span>
+                    <span>NLTK</span>
+                    <span>PDFPlumber</span>
+                    <span>Python-docx</span>
+                    <span>Tesseract OCR</span>
+                    <span>ReportLab</span>
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="logo">Risk<span>Radder</span></div>
+
+        <p>
+            A mini project by Rakshita S Patil, Sandhya Gadge and
+            Radhika Bisnal.
+        </p>
+
+        <p>
+            Computer Science and Engineering,
+            Maratha Mandal Engineering College, Belagavi.
+        </p>
+
+        <p>
+            Under the guidance of Professor Swati Patil.
+        </p>
+
+        <p>
+            © 2026 RiskRadder. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+
+<script>
+
+/* TAB SWITCHING */
+
+function openTab(tabId, button) {
+
+    const contents = document.querySelectorAll(".tab-content");
+    const buttons = document.querySelectorAll(".tab-btn");
+
+    contents.forEach(function(content) {
+        content.classList.remove("active");
+    });
+
+    buttons.forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(tabId).classList.add("active");
+    button.classList.add("active");
+}
+
+/* PHOTO UPLOAD */
+
+document.getElementById("analyzeForm").addEventListener("submit", function(event) {
+
+    const photoInput = document.getElementById("photoFile");
+    const documentInput = document.getElementById("documentFile");
+    const pastedText = document.getElementById("pastedText");
+
+    if (photoInput.files.length > 0) {
+
+        const dataTransfer = new DataTransfer();
+
+        dataTransfer.items.add(photoInput.files[0]);
+
+        documentInput.files = dataTransfer.files;
+    }
+
+    const hasText = pastedText.value.trim().length > 0;
+    const hasDocument = documentInput.files.length > 0;
+
+    if (!hasText && !hasDocument) {
+        event.preventDefault();
+        alert("Please paste text or upload a document before analyzing.");
+    }
+
+});
+
+</script>
+
+</body>
+</html>
